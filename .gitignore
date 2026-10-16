@@ -1,0 +1,26 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+.pytest_cache/
+.ruff_cache/
+
+# Raw proprietary HYGR data dumps (never commit to public repo)
+*.sql
+*HYGR_Shopee*
+*HYGR_TikTok*
+*hygr-analytics*
+*hygr-crm*
+*hygr-material*

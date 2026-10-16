@@ -1,0 +1,23 @@
+{
+    "pdf_sha256": "f16ae4c31860ef897070f927ab65e27046c8564408826f27ba0dd3d06b95504c",
+    "release_edition": "Malaysia Economic Outlook 2027 (Released 9 Oct 2026)",
+    "extracted_at_iso": "2026-10-16T04:53:12.491796+00:00",
+    "tables_extracted": 14,
+    "total_rows": 199,
+    "table_names": [
+        "table_1_1_socioeconomic",
+        "table_2_1_2_2_international",
+        "table_3_1_gdp_sector",
+        "table_3_2_index_of_services",
+        "table_3_3_ipi",
+        "table_3_5_private_consumption",
+        "table_3_7_trade_partners",
+        "table_3_10_3_12_commodity_flows",
+        "table_3_14_3_18_inflation_series",
+        "table_3_16_state_cpi",
+        "table_3_19_3_22_labour",
+        "table_4_3_4_6_bank_loans",
+        "table_4_4_bond_yields",
+        "table_5_1_sdg_indicators"
+    ]
+}
