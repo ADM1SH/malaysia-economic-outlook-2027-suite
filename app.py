@@ -3,6 +3,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+import adm_theme
 from src.p01_state_cpi import (
     compute_state_cpi_and_rpi,
     get_hygr_regional_pressure_summary,
@@ -26,21 +27,22 @@ from src.p08_labour_clustering import run_labour_market_clustering
 from src.p09_banking_stress import analyze_banking_stress_and_anomalies
 from src.p10_sdg_tracker import evaluate_sdg_progress
 from src.ui_theme import (
-    BAUHAUS_PALETTE,
-    apply_bauhaus_plotly,
+    apply_kit_plotly,
     esc,
-    inject_bauhaus_css,
+    inject_card_css,
     render_empty_state,
     render_error_state,
 )
+
+C = adm_theme.C
 
 st.set_page_config(
     page_title="Malaysia Economic Outlook 2027 Suite",
     layout="wide",
     initial_sidebar_state="expanded",
 )
-
-inject_bauhaus_css()
+adm_theme.apply()
+inject_card_css()
 
 PROJECTS = [
     "01. State CPI & Retail Pressure Index (Table 3.16)",
@@ -60,7 +62,7 @@ with st.sidebar:
     st.caption("Ministry of Finance Malaysia | 10-Project Workbench")
     selected_project = st.radio("SELECT MODULE", PROJECTS, index=0)
     st.markdown("---")
-    st.caption("Bauhaus Functionalist Edition | 4-Channel HYGR Matrix Ready")
+    st.caption("ADM UI Kit v3.0 Archive | 4-Channel HYGR Matrix Ready")
 
 
 def render_p01() -> None:
@@ -98,15 +100,15 @@ def render_p01() -> None:
                     y=df_states["state"],
                     orientation="h",
                     marker_color=[
-                        BAUHAUS_PALETTE["red"]
+                        C["chart"][3]
                         if rg in ["Klang Valley", "Penang", "Sabah", "Sarawak"]
-                        else BAUHAUS_PALETTE["blue"]
+                        else C["chart"][0]
                         for rg in df_states["region_group"]
                     ],
                 )
             )
             st.plotly_chart(
-                apply_bauhaus_plotly(
+                apply_kit_plotly(
                     fig, "Retail Pressure Index by State (Red = HYGR Core Regions)", 480
                 ),
                 use_container_width=True,
@@ -119,7 +121,7 @@ def render_p01() -> None:
                     name="Headline CPI 2026 (%)",
                     x=df_hygr_reg["region_group"],
                     y=df_hygr_reg["cpi_2026"],
-                    marker_color=BAUHAUS_PALETTE["blue"],
+                    marker_color=C["chart"][0],
                 )
             )
             fig2.add_trace(
@@ -127,7 +129,7 @@ def render_p01() -> None:
                     name="Food & Beverage CPI 2026 (%)",
                     x=df_hygr_reg["region_group"],
                     y=df_hygr_reg["food_2026"],
-                    marker_color=BAUHAUS_PALETTE["yellow"],
+                    marker_color=C["chart"][1],
                 )
             )
             fig2.add_trace(
@@ -135,12 +137,12 @@ def render_p01() -> None:
                     name="Retail Pressure Index",
                     x=df_hygr_reg["region_group"],
                     y=df_hygr_reg["retail_pressure_index"],
-                    marker_color=BAUHAUS_PALETTE["red"],
+                    marker_color=C["chart"][3],
                 )
             )
             fig2.update_layout(barmode="group")
             st.plotly_chart(
-                apply_bauhaus_plotly(fig2, "HYGR Core Store Regions Comparison", 480),
+                apply_kit_plotly(fig2, "HYGR Core Store Regions Comparison", 480),
                 use_container_width=True,
             )
 
@@ -194,10 +196,10 @@ def render_p02() -> None:
 
         fig = go.Figure()
         colors = {
-            "Shopee MY": BAUHAUS_PALETTE["red"],
-            "Shopee SG": BAUHAUS_PALETTE["blue"],
-            "TikTok MY": "#111111",
-            "TikTok SG": BAUHAUS_PALETTE["yellow"],
+            "Shopee MY": C["chart"][0],
+            "Shopee SG": C["chart"][1],
+            "TikTok MY": C["chart"][2],
+            "TikTok SG": C["chart"][3],
         }
         for ch in HYGR_CHANNELS:
             sub = df_m[df_m["platform_region"] == ch]
@@ -221,7 +223,7 @@ def render_p02() -> None:
             )
 
         st.plotly_chart(
-            apply_bauhaus_plotly(
+            apply_kit_plotly(
                 fig,
                 "HYGR 4-Channel Sales Index Trajectory vs Macro Consumption Model (2025-Q1 = 100)",
                 460,
@@ -253,7 +255,7 @@ def render_p03() -> None:
         c3.metric("Pipeline Status", "Rebuilt" if was_rebuilt else "SHA-256 Verified Cache")
 
         st.markdown(
-            f'<div class="bauhaus-card"><strong>PDF SHA-256:</strong> <code>{esc(manifest.pdf_sha256)}</code><br>'
+            f'<div class="adm-card"><strong>PDF SHA-256:</strong> <code>{esc(manifest.pdf_sha256)}</code><br>'
             f'<strong>Edition:</strong> {esc(manifest.release_edition)}<br>'
             f'<strong>Last Extracted:</strong> {esc(manifest.extracted_at_iso)}</div>',
             unsafe_allow_html=True,
@@ -297,7 +299,7 @@ def render_p04() -> None:
 
         rag_res = answer_report_question(user_query, top_k=4)
         st.markdown(
-            f'<div class="bauhaus-card"><strong>Backend Used:</strong> {esc(rag_res.backend_used)}<br><br>'
+            f'<div class="adm-card"><strong>Backend Used:</strong> {esc(rag_res.backend_used)}<br><br>'
             f'{esc(rag_res.answer)}</div>',
             unsafe_allow_html=True,
         )
@@ -308,7 +310,7 @@ def render_p04() -> None:
         else:
             for cit in rag_res.citations:
                 st.markdown(
-                    f'<div class="bauhaus-card">'
+                    f'<div class="adm-card">'
                     f'<strong>[Page {cit.page_number}] {esc(cit.chapter_title)}</strong> '
                     f'(Relevance Score: {cit.relevance_score:.4f})<br>'
                     f'<span>{esc(cit.text_snippet)}</span></div>',
@@ -362,7 +364,7 @@ def render_p05() -> None:
                 y=df_res["ci_lower_pct"],
                 mode="lines",
                 fill="tonexty",
-                fillcolor="rgba(29, 78, 216, 0.15)",
+                fillcolor="rgba(45, 91, 196, 0.15)",  # chart-1 at 15%
                 line=dict(width=0),
                 name="95% Confidence Interval",
             )
@@ -373,7 +375,7 @@ def render_p05() -> None:
                 y=df_res["nowcast_point_pct"],
                 mode="lines+markers",
                 name="Model GDP Nowcast (%)",
-                line=dict(color=BAUHAUS_PALETTE["red"], width=3),
+                line=dict(color=C["chart"][3], width=3),
             )
         )
         fig.add_shape(
@@ -382,11 +384,11 @@ def render_p05() -> None:
             x1=2027.3,
             y0=4.2,
             y1=5.2,
-            fillcolor="rgba(234, 179, 8, 0.35)",
-            line=dict(color="#111111", width=2),
+            fillcolor="rgba(176, 125, 0, 0.25)",  # chart-2 at 25%
+            line=dict(color=C["ink"], width=2),
         )
         st.plotly_chart(
-            apply_bauhaus_plotly(
+            apply_kit_plotly(
                 fig,
                 "GDP Nowcast Trajectory vs MOF 2027 Target Box (4.2% - 5.2%)",
                 440,
@@ -420,21 +422,23 @@ def render_p06() -> None:
                     node=dict(
                         pad=15,
                         thickness=18,
-                        line=dict(color="#111111", width=1.5),
+                        line=dict(color=C["ink"], width=1.5),
                         label=sankey_data["nodes"],
-                        color=BAUHAUS_PALETTE["blue"],
+                        color=C["chart"][0],
                     ),
                     link=dict(
                         source=sankey_data["sources"],
                         target=sankey_data["targets"],
                         value=sankey_data["values"],
                         label=sankey_data["labels"],
+                        # Ink at 20%. On a transparent background Plotly picks white links.
+                        color="rgba(19, 33, 29, 0.2)",
                     ),
                 )
             ]
         )
         st.plotly_chart(
-            apply_bauhaus_plotly(
+            apply_kit_plotly(
                 fig_sankey,
                 "Malaysia External Trade Sankey Flow (Jan-Aug 2026, RM Million)",
                 520,
@@ -484,11 +488,11 @@ def render_p07() -> None:
                     y=df_irf["pass_through_pct"],
                     mode="lines+markers",
                     name="Cumulative PPI-to-CPI Pass-Through (%)",
-                    line=dict(color=BAUHAUS_PALETTE["red"], width=3),
+                    line=dict(color=C["chart"][3], width=3),
                 )
             )
             st.plotly_chart(
-                apply_bauhaus_plotly(
+                apply_kit_plotly(
                     fig_irf,
                     "24-Month Producer-to-Consumer Cost Pass-Through Curve (Fig 1.2.3)",
                     420,
@@ -502,11 +506,11 @@ def render_p07() -> None:
                 go.Bar(
                     x=df_stage["category"],
                     y=df_stage["y2026"],
-                    marker_color=BAUHAUS_PALETTE["blue"],
+                    marker_color=C["chart"][0],
                 )
             )
             st.plotly_chart(
-                apply_bauhaus_plotly(
+                apply_kit_plotly(
                     fig_stage,
                     "2026 PPI Stage of Processing vs CPI Categories (% YoY)",
                     420,
@@ -547,13 +551,13 @@ def render_p08() -> None:
             color="cluster_label",
             hover_name="sector",
             color_discrete_sequence=[
-                BAUHAUS_PALETTE["red"],
-                BAUHAUS_PALETTE["yellow"],
-                BAUHAUS_PALETTE["blue"],
+                C["chart"][3],
+                C["chart"][1],
+                C["chart"][0],
             ],
         )
         st.plotly_chart(
-            apply_bauhaus_plotly(
+            apply_kit_plotly(
                 fig,
                 "Industry Skills Gap Clustering: Employment Growth vs Vacancy/Placement Ratio",
                 460,
@@ -590,13 +594,13 @@ def render_p09() -> None:
                     y=df_stress["sector"],
                     orientation="h",
                     marker_color=[
-                        BAUHAUS_PALETTE["red"] if anom else BAUHAUS_PALETTE["blue"]
+                        C["chart"][3] if anom else C["chart"][0]
                         for anom in df_stress["is_anomaly"]
                     ],
                 )
             )
             st.plotly_chart(
-                apply_bauhaus_plotly(
+                apply_kit_plotly(
                     fig_z,
                     "Sectoral Credit Growth Z-Score (Red = Flagged Anomaly)",
                     460,
@@ -607,17 +611,26 @@ def render_p09() -> None:
         with c2:
             months = ["jan_2026", "feb_2026", "mar_2026", "apr_2026", "may_2026", "jun_2026", "jul_2026"]
             fig_y = go.Figure()
+            # Eight series, five kit colours: colour by order within each type,
+            # solid for Government, dashed for Corporate.
+            type_count = {}
             for _, r in df_yields.iterrows():
+                n = type_count.get(r["type"], 0)
+                type_count[r["type"]] = n + 1
                 fig_y.add_trace(
                     go.Scatter(
                         x=months,
                         y=[float(r[m]) for m in months],
                         mode="lines+markers",
                         name=str(r["instrument"]),
+                        line=dict(
+                            color=C["chart"][n % 5],
+                            dash="solid" if r["type"] == "Government" else "dash",
+                        ),
                     )
                 )
             st.plotly_chart(
-                apply_bauhaus_plotly(
+                apply_kit_plotly(
                     fig_y,
                     "2026 MGS & 5-Year Corporate Bond Yield Curves (Table 4.4)",
                     460,
@@ -651,7 +664,7 @@ def render_p10() -> None:
                 name="Improving",
                 x=goal_summary["sdg_goal"],
                 y=goal_summary["improving"],
-                marker_color=BAUHAUS_PALETTE["blue"],
+                marker_color=C["chart"][0],
             )
         )
         fig.add_trace(
@@ -659,7 +672,7 @@ def render_p10() -> None:
                 name="Stagnant",
                 x=goal_summary["sdg_goal"],
                 y=goal_summary["stagnant"],
-                marker_color=BAUHAUS_PALETTE["yellow"],
+                marker_color=C["chart"][1],
             )
         )
         fig.add_trace(
@@ -667,12 +680,12 @@ def render_p10() -> None:
                 name="Lagging / Regressing",
                 x=goal_summary["sdg_goal"],
                 y=goal_summary["lagging"],
-                marker_color=BAUHAUS_PALETTE["red"],
+                marker_color=C["chart"][3],
             )
         )
         fig.update_layout(barmode="stack")
         st.plotly_chart(
-            apply_bauhaus_plotly(
+            apply_kit_plotly(
                 fig,
                 "SDG Indicator Progress Breakdown Across Goals 1 - 17 (Table 5.1)",
                 460,

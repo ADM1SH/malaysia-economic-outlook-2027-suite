@@ -1,0 +1,46 @@
+# ADM UI Kit v3.0 "Archive" theme for Streamlit (tested on Streamlit 1.68).
+# Light only. Streamlit always follows the OS when an app has both a light and a dark theme,
+# so a dark theme would make Light no longer the default. The kit's dark values are in DESIGN.md.
+# The colours and fonts come from the kit tokens. Change the kit first, then copy this file to each app.
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+headingFont = "Jost:https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&display=swap"
+codeFont = "IBM Plex Mono:https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+baseRadius = "2px"
+buttonRadius = "2px"
+showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = true
+primaryColor = "#13211D"
+backgroundColor = "#F4F1E8"
+secondaryBackgroundColor = "#E8E3D5"
+textColor = "#13211D"
+borderColor = "#D2CBB8"
+dataframeBorderColor = "#D2CBB8"
+dataframeHeaderBackgroundColor = "#E8E3D5"
+linkColor = "#1E3A8A"
+codeBackgroundColor = "#E8E3D5"
+codeTextColor = "#13211D"
+redColor = "#C81E1E"
+redTextColor = "#A91B1B"
+redBackgroundColor = "#F6DCD6"
+yellowColor = "#D99A1E"
+yellowTextColor = "#7F5700"
+yellowBackgroundColor = "#FBF1D6"
+blueColor = "#1E3A8A"
+blueTextColor = "#1E3A8A"
+greenColor = "#1B5E40"
+greenTextColor = "#1B5E40"
+grayColor = "#4A5551"
+grayTextColor = "#4A5551"
+chartCategoricalColors = ["#2D5BC4", "#B07D00", "#7A52B8", "#D7261E", "#00897B"]
+
+[theme.sidebar]
+backgroundColor = "#FFFEFA"
+secondaryBackgroundColor = "#E8E3D5"
