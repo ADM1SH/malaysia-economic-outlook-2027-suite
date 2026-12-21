@@ -62,7 +62,7 @@ with st.sidebar:
     st.caption("Ministry of Finance Malaysia | 10-Project Workbench")
     selected_project = st.radio("SELECT MODULE", PROJECTS, index=0)
     st.markdown("---")
-    st.caption("ADM UI Kit v3.0 Archive | 4-Channel HYGR Matrix Ready")
+    st.caption("ADM UI Kit v3.1.1 Archive | 4-Channel HYGR Matrix Ready")
 
 
 def render_p01() -> None:

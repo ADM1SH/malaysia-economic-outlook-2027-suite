@@ -1,7 +1,7 @@
-"""ADM UI Kit v3.0 "Archive" helpers for Streamlit apps.
+"""ADM UI Kit v3.1.1 "Archive" helpers for Streamlit apps.
 
 Colours and fonts are in .streamlit/config.toml (light only). This module adds the Archive details
-that the config cannot set: the drafting grid, the double rule under headings, mono labels, framed
+that the config cannot set: the drafting grid, the paper grain, plates behind text on the grid, the double rule under headings, mono labels, framed
 metrics and charts, and 44 px buttons. It also gives the kit colours for charts. Streamlit only, no
 extra packages.
 
@@ -28,11 +28,13 @@ C = {
 _CSS = """
 <style>
 .stApp {
+  --adm-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.29 0 0 0 0 0.333 0 0 0 0 0.318 5 0 0 0 -2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
   background-color: #F4F1E8;
   background-image:
+    var(--adm-grain),
     linear-gradient(rgba(210, 203, 184, .55) 1px, transparent 1px),
     linear-gradient(90deg, rgba(210, 203, 184, .55) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-size: 240px 240px, 24px 24px, 24px 24px;
 }
 .stApp h1 { letter-spacing: -0.01em; }
 .stApp h2, .stApp h3 { padding-bottom: 6px; border-bottom: 4px double #13211D; margin-bottom: 12px; }
@@ -67,6 +69,14 @@ _CSS = """
 }
 [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:only-child:has(> [data-testid="stMetric"]) {
   flex: 1 1 auto;
+}
+/* Plates: text that sits straight on the page clears the grid lines behind it. Text in a panel does not need one. */
+[data-testid="stMainBlockContainer"] :is([data-testid="stHeading"], [data-testid="stMarkdown"], [data-testid="stCaptionContainer"], [data-testid="stWidgetLabel"]) {
+  background: var(--adm-grain) 0 0 / 240px 240px #F4F1E8;
+}
+[data-testid="stMainBlockContainer"] :is([class*="st-key-adm_"], [data-testid="stExpander"], [data-testid="stAlertContainer"], [data-testid="stMetric"], [data-testid="stChatMessage"], button)
+  :is([data-testid="stHeading"], [data-testid="stMarkdown"], [data-testid="stCaptionContainer"], [data-testid="stWidgetLabel"]) {
+  background: none;
 }
 /* Panels: a container with an "adm_" key is a solid surface panel, so text does not sit on the grid. */
 [class*="st-key-adm_"] {

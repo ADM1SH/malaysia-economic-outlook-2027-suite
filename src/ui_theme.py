@@ -5,7 +5,7 @@ import streamlit as st
 
 import adm_theme
 
-# ADM UI Kit v3.0 "Archive". adm_theme.apply() sets the page look. This module adds the
+# ADM UI Kit v3.1.1 "Archive". adm_theme.apply() sets the page look. This module adds the
 # suite's cards, empty and error states, and the suite's Plotly title, height and margins.
 _CARD_CSS = """
 <style>

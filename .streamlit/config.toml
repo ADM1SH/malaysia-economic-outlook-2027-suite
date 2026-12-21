@@ -1,4 +1,4 @@
-# ADM UI Kit v3.0 "Archive" theme for Streamlit (tested on Streamlit 1.68).
+# ADM UI Kit v3.1.1 "Archive" theme for Streamlit (tested on Streamlit 1.68).
 # Light only. Streamlit always follows the OS when an app has both a light and a dark theme,
 # so a dark theme would make Light no longer the default. The kit's dark values are in DESIGN.md.
 # The colours and fonts come from the kit tokens. Change the kit first, then copy this file to each app.
